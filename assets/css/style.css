@@ -360,13 +360,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transform: rotate(180deg);
         }
+
 
         .remove {
             width: 32px;
             height: 32px;
-
+            transform: rotate(180deg);
             transition: var(--transition);
         }
 
