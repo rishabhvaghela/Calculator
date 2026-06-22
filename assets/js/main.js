@@ -70,7 +70,7 @@ function appendNumber(number) {
             secondNumber += number;
         }
 
-        display.value = secondNumber;
+        display.value = firstNumber + ' ' + currentOperator + ' ' + secondNumber;
         console.log(display.value)
     }
     else {
@@ -97,11 +97,14 @@ function appendOperator(operator) {
         }
     }
     else {
-        if (currentOperator && secondNumber) {
-            calculate();
-        }
-        currentOperator = operator;
+    if (currentOperator && secondNumber) {
+        calculate();
     }
+    currentOperator = operator;
+
+    // operator display me show karo
+    display.value = firstNumber + ' ' + currentOperator;
+}
 }
 
 // function that appends a decimal point to the current number being entered, ensuring that only one decimal point can be added to each number.
