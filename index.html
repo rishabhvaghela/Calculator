@@ -5,113 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background-color: #f0f0f0;
-            position: relative;
-        }
-
-        nav {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            /* margin-bottom: 20px; background-color: #09af5c; */
-        }
-
-        nav button {
-            width: 70px;
-            height: 40px;
-            background: none;
-            border: 3px solid black;
-            cursor: pointer;
-            padding: 10px;
-            border-radius: 20px;
-        }
-
-        nav button .circle {
-            position: absolute;
-            top: 11px;
-            /* right: 11px; */
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background-color: black;
-        }
-
-        nav button.active .circle {
-            right: 11px;
-            /* background-color: white; */
-        }
-
-        .display {
-            width: 100%;
-            height: 50px;
-            font-size: 24px;
-            text-align: right;
-            padding: 10px;
-            margin-bottom: 10px;
-        }
-
-        .buttons-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .buttons-container button {
-            padding: 20px;
-            font-size: 20px;
-            margin: 10px;
-        }
-
-        .remove-icon {
-            width: 70px;
-            height: 70px;
-        }
-
-        .first-row,
-        .second-row,
-        .third-row,
-        .fourth-row,
-        .fifth-row {
-            display: contents;
-            grid-column: span 4;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
     <header>
         <h1>Calculator</h1>
+    </header>
+    <main>
+
         <nav>
             <button class="theme" type="button">
                 <div class="circle"></div>
             </button>
         </nav>
-    </header>
-    <main>
-        <input type="text" class="display" id="display" value="0" readonly>
+
+
+        <input type="text" class="display" id="display" value="0" disabled>
         <div class="buttons-container">
 
             <section class="first-row">
-                <button onclick="clearDisplay()">AC</button>
-                <button class="remove-icon" onclick="deleteLast()"><img src="assets/svg/Remove icon.svg" alt="Remove"
-                        style="transform: rotate(180deg);"></button>
-                <button onclick="appendOperator('-')">+/-</button>
+                <button class="allclear" onclick="clearDisplay()">AC</button>
+                <button class="remove-icon" onclick="deleteLast()"><img src="assets/svg/Removeicon.svg" alt="Remove"
+                        class="remove"></button>
+                <button onclick="appendOperator('+/-')">+/-</button>
                 <button onclick="appendOperator('/')">/</button>
             </section>
             <section class="second-row">
@@ -133,7 +50,7 @@
                 <button onclick="appendOperator('+')">+</button>
             </section>
             <section class="fifth-row">
-                <button onclick="appendOperator('%')">%</button>
+                <button onclick="appendNumber('00')">00</button>
                 <button onclick="appendNumber('0')">0</button>
                 <button onclick="appendDecimal()">.</button>
                 <button onclick="calculate()">=</button>
@@ -141,40 +58,10 @@
         </div>
     </main>
     <footer>
-        <p>&copy; 2026 Calculator. All rights reserved.</p>
+        &copy; 2026 Calculator. All rights reserved.
     </footer>
 
-    
-
-    <script> 
-
-        const display = document.getElementById('display');
-
-        function appendNumber(number) {
-            if (display.value === '0') {
-                display.value = number;
-                // console.log(display.value);
-            }
-            else {
-                display.value += number;
-                // console.log(display.value);
-            }
-        }
-        function appendOperator(operator) {
-            const lastChar = display.value.slice(-1);
-            console.log(lastChar);
-            if (['+', '-', 'x', '/', '%'].includes(lastChar)) {
-                display.value = display.value.slice(0, -1) + operator;
-                console.log(display.value);
-            }
-            else {
-                display.value += operator;
-                console.log(display.value);
-            }
-        }
-
-        
-    </script>
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>
